@@ -1,108 +1,78 @@
 # Student Performance Predictor
 
-An end-to-end machine learning project that predicts a student's final math performance class (Low / Medium / High) from study and lifestyle factors. Built with Python, Scikit-learn, and Streamlit.
+Predicts whether a student's final maths result will be low, medium or high, using study habits, family background and lifestyle. Built with scikit-learn and Streamlit.
 
-## Problem Statement
+## How it works
 
-Predict a student's final math performance class before the final grade is known, using only demographic, study, and lifestyle information available during the school year.
-
-## Dataset
-
-- **Source**: UCI Machine Learning Repository — Student Performance (ID 320)
-- **File**: `student-mat.csv` (Mathematics course), 395 students, 33 attributes
-- **License**: CC BY 4.0 — Cortez, P. (2008). https://doi.org/10.24432/C5TG7T
-- **Target**: 3-class label derived from final grade `G3` (0-20):
-  - **Low**: G3 <= 9
-  - **Medium**: 10 <= G3 <= 13
-  - **High**: G3 >= 14
-
-## Features
-
-The model uses 30 input features: demographic (school, sex, age, address, famsize, Pstatus), parental (Medu, Fedu, Mjob, Fjob), school/lifestyle (reason, guardian, traveltime, studytime, failures, schoolsup, famsup, paid, activities, nursery, higher, internet, romantic, famrel, freetime, goout, Dalc, Walc, health, absences).
-
-**Data leakage note**: `G1` and `G2` (earlier period grades) are excluded because they are nearly direct proxies for the final grade `G3` and are unavailable at prediction time.
-
-## ML Approach
-
-1. **Data understanding & EDA** — notebook in `notebooks/student_performance_analysis.ipynb`
-2. **Preprocessing** — ColumnTransformer with median imputation for numeric features, mode imputation + one-hot encoding for categorical features. Imputation is included even though the dataset has no missing values. Fitted only on the training split.
-3. **Models trained** — Logistic Regression (with StandardScaler) and Random Forest
-4. **Evaluation** — 80/20 stratified split, accuracy, precision, recall, F1-score, confusion matrix
-5. **Selection** — final model chosen on F1-macro (better for imbalanced classes than raw accuracy)
-6. **Serving** — trained pipeline saved with joblib and loaded by the Streamlit app
-
-## Models Tested
-
-| Model | Accuracy | F1-macro |
-|-------|----------|----------|
-| Logistic Regression | 0.481 | 0.481 |
-| Random Forest | 0.494 | 0.484 |
-
-**Selected**: Random Forest (higher F1-macro). The confusion matrix shows it is best at separating Medium and Low, though overall separation is modest — this is expected when G1/G2 are excluded.
-
-## Evaluation Results
-
-Final model: Random Forest (test set, n=79)
-
-| Class | Precision | Recall | F1 |
-|-------|-----------|--------|-----|
-| Low | 0.52 | 0.42 | 0.47 |
-| Medium | 0.47 | 0.61 | 0.53 |
-| High | 0.53 | 0.40 | 0.46 |
-| **Accuracy** | | | **0.49** |
-
-Confusion matrix (rows=true, cols=pred):
-
-```
-[[11 12  3]
- [ 9 20  4]
- [ 1 11  8]]
+```mermaid
+flowchart LR
+    D[Student data: 395 rows] --> P[Clean and encode]
+    P --> S[Split 80% train, 20% test]
+    S --> L[Logistic regression]
+    S --> F[Random forest]
+    L --> C[Compare F1 scores]
+    F --> C
+    C --> M[models/model.joblib]
+    M --> A[Streamlit app]
+    U[Student details] --> A
+    A --> R[Low, medium or high]
 ```
 
-## Screenshots
+## Libraries
 
-Run the app locally and open http://localhost:8501 to see the interface. Screenshots are intentionally not committed to keep the repository lean.
+Listed in `requirements.txt`:
 
-## How to Run Locally
+| Library | Used for |
+| :-- | :-- |
+| pandas, numpy | Working with the data |
+| scikit-learn | Training the models |
+| streamlit | The web app |
+| joblib | Saving the trained model |
+| matplotlib, seaborn | Charts in the notebook |
+| jupyter | Opening the notebook |
+
+## Start the project
+
+You need Python 3.9 or newer.
 
 ```bash
-git clone <repo-url>
-cd student-performance-predictor
+git clone https://github.com/malharshah04/semester-5-miniproject-aiml.git
+cd semester-5-miniproject-aiml
 python -m venv .venv
-.venv\Scripts\activate          # Windows
+.venv\Scripts\activate
 pip install -r requirements.txt
-python -m src.train             # trains and saves model.joblib
+python -m src.train
 streamlit run app.py
 ```
 
-## Project Structure
+On Mac or Linux, activate with `source .venv/bin/activate`.
+
+Run `python -m src.train` once before the app, because it creates the model the app needs. The app opens at http://localhost:8501. There is no database: the data is in `data/student-mat.csv`.
+
+## Results
+
+| Model | Accuracy | F1 score |
+| :-- | :-- | :-- |
+| Logistic regression | 0.481 | 0.481 |
+| **Random forest (used)** | **0.494** | **0.484** |
+
+The model is right about half the time across three groups. It leaves out the two earlier grades, G1 and G2, because they nearly give away the final grade.
+
+## Project structure
 
 ```
-student-performance-predictor/
-├── data/
-│   ├── student-mat.csv
-│   └── README.md
-├── notebooks/
-│   └── student_performance_analysis.ipynb
-├── src/
-│   ├── preprocessing.py
-│   ├── train.py
-│   └── predict.py
-├── models/
-│   └── model.joblib            # generated by train.py
-├── app.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+app.py          Streamlit app
+src/            Data preparation, training and prediction
+data/           Dataset and its description
+notebooks/      Data exploration
 ```
 
-## Future Improvements
+This is a learning project and shouldn't be used to judge a real student.
 
-- Try regression on the raw G3 score instead of classification
-- Tune hyperparameters with cross-validation
-- Compare with Gradient Boosting or XGBoost
-- Add a confusion-matrix plot to the app
+## Credits
 
-## Disclaimer
+Data: Cortez, P. (2008). [Student Performance](https://doi.org/10.24432/C5TG7T), UCI Machine Learning Repository, CC BY 4.0.
 
-This prediction is an educational machine learning demonstration and should not be used as a definitive assessment of a student's academic ability.
+---
+
+<p align="center">Made with love ❤️ by <a href="https://github.com/malharshah04">Malhar Shah</a></p>
