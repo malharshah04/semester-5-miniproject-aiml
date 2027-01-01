@@ -104,6 +104,8 @@ This is a learning project and shouldn't be used to judge a real student.
 
 ## Credits
 
+**Designed and built by [Malhar Shah](https://github.com/malharshah04).**
+
 Data: Cortez, P. (2008). [Student Performance](https://doi.org/10.24432/C5TG7T), UCI Machine Learning Repository, CC BY 4.0. Fonts: Zilla Slab and Reenie Beanie, under the SIL Open Font License.
 
 ---
