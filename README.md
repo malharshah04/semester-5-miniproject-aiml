@@ -36,8 +36,8 @@ Listed in `requirements.txt`:
 You need Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/malharshah04/semester-5-miniproject-aiml.git
-cd semester-5-miniproject-aiml
+git clone https://github.com/malharshah04/student-performance-predictor.git
+cd student-performance-predictor
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
