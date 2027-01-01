@@ -41,6 +41,11 @@ Listed in `requirements.txt`:
 
 The web page itself uses no libraries.
 
+## Before you run it
+
+- **The page needs no setup.** The trained model is already in `docs/`.
+- **Want it live for free?** On GitHub open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/docs`, and save.
+
 ## Start the project
 
 You need Python 3.9 or newer.
