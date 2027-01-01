@@ -8,7 +8,6 @@ venv/
 # Created by python -m src.train
 models/
 
-.streamlit/secrets.toml
 .env
 .DS_Store
 Thumbs.db

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Performance Predictor</title>
+<meta name="description" content="Fill in an answer sheet about a student and watch 200 decision trees vote on the maths result.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23fff'/><circle cx='16' cy='16' r='11' fill='%233d3f47' stroke='%23e0266b' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <form class="sheet" id="sheet" aria-label="Answer sheet">
+    <div class="marks" aria-hidden="true"></div>
+    <header><h1>How will the maths exam go?</h1><p>Shade one bubble in each row. The result changes as you go.</p></header>
+    <div id="sections"></div>
+  </form>
+  <aside class="result" aria-live="polite" aria-atomic="true">
+    <p class="grade" id="grade"></p>
+    <p id="meaning"></p>
+    <div class="trees" id="trees" role="img"></div>
+    <ul class="key"><li class="h"></li><li class="m"></li><li class="l"></li></ul>
+    <p class="real" id="real"></p>
+    <div class="acts"><button type="button" id="what" aria-pressed="false">What changes it?</button><button type="button" id="next">Try a real student</button></div>
+    <p class="small" id="truth"></p>
+  </aside>
+</main>
+<footer><p>Data: Cortez, P. (2008), <a href="https://doi.org/10.24432/C5TG7T">Student Performance</a>, CC BY 4.0. Made by <a href="https://github.com/malharshah04">Malhar Shah</a>.</p></footer>
+<svg id="pencil" viewBox="0 0 260 60" aria-hidden="true"><path d="M0 50L44 24 54 44Z" fill="#f3d6a8"/><path d="M0 50L16 40.500 20 48Z" fill="#3d3f47"/><path d="M44 24L214 -4 224 16 54 44Z" fill="#ffb81c" transform="translate(0 0)"/><path d="M47 30L217 2 220 9 51 37Z" fill="#e89a00"/><path d="M214 -4L232 -7 242 13 224 16Z" fill="#c9ced6"/><path d="M232 -7L250 -10Q262 0 260 10L242 13Z" fill="#ff7fa8"/></svg>
+<script type="module" src="app.js"></script>
+</body>
+</html>
